@@ -1,0 +1,7 @@
+Machine Learning and Data Science
+
+Machine learning is a branch of artificial intelligence that enables computer systems to learn patterns from data. Supervised learning uses labeled examples for classification and regression, while unsupervised learning discovers hidden structures in unlabeled data. Deep learning uses neural networks with multiple layers to model complex patterns.
+
+Data preprocessing is an important step in machine learning. It includes handling missing values, removing duplicate records, scaling numerical features, and encoding categorical variables. Model evaluation uses metrics such as accuracy, precision, recall, and F1 score. Feature selection can improve model performance and reduce unnecessary complexity.
+
+Applications of machine learning include fraud detection, medical diagnosis, recommendation systems, image recognition, and predictive maintenance. Reliable results depend on representative training data, appropriate algorithms, and careful evaluation.

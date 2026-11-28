@@ -8,8 +8,6 @@ from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Embedding, LSTM, Dense
 
 
-
-
 text = """
 I love natural language processing
 I love machine learning

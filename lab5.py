@@ -1,11 +1,4 @@
-# ============================================================
-# ASSIGNMENT 5
-# MORPHOLOGICAL ANALYSIS AND POS TAGGING SYSTEM
-# ============================================================
 
-# ============================================================
-# 1. IMPORT LIBRARIES
-# ============================================================
 
 import spacy
 import nltk
@@ -16,16 +9,12 @@ from nltk.stem import PorterStemmer
 from collections import Counter
 
 
-# ============================================================
-# 2. LOAD SPACY ENGLISH MODEL
-# ============================================================
+
 
 nlp = spacy.load("en_core_web_sm")
 
 
-# ============================================================
-# 3. INPUT TEXT
-# ============================================================
+
 
 text = """
 Natural Language Processing is transforming modern technology.
@@ -34,17 +23,15 @@ Researchers are developing intelligent systems for automation.
 """
 
 
-# Process text using spaCy
+
 doc = nlp(text)
 
 
-# Initialize Porter Stemmer
+
 stemmer = PorterStemmer()
 
 
-# ============================================================
-# 4. WORD, STEM AND LEMMA
-# ============================================================
+
 
 words = []
 stems = []
@@ -53,7 +40,6 @@ lemmas = []
 
 for token in doc:
 
-    # Ignore spaces and punctuation
     if not token.is_space and not token.is_punct:
 
         words.append(token.text)
@@ -67,7 +53,7 @@ for token in doc:
         )
 
 
-# Create DataFrame
+
 word_stem_lemma = pd.DataFrame({
 
     "Word": words,
@@ -77,7 +63,6 @@ word_stem_lemma = pd.DataFrame({
 })
 
 
-# Display result
 print("\n" + "=" * 80)
 print("WORD, STEM AND LEMMA")
 print("=" * 80)
@@ -87,16 +72,14 @@ print(
 )
 
 
-# ============================================================
-# 5. PART OF SPEECH TAGGING
-# ============================================================
+
 
 pos_data = []
 
 
 for token in doc:
 
-    # Ignore spaces
+    
     if not token.is_space:
 
         pos_data.append({
@@ -108,11 +91,11 @@ for token in doc:
         })
 
 
-# Create DataFrame
+
 pos_df = pd.DataFrame(pos_data)
 
 
-# Display result
+
 print("\n" + "=" * 80)
 print("PART OF SPEECH TAGGING")
 print("=" * 80)
@@ -122,11 +105,9 @@ print(
 )
 
 
-# ============================================================
-# 6. WORD FREQUENCY
-# ============================================================
 
-# Get all tokens except spaces
+
+
 word_tokens = [
 
     token.text
@@ -137,11 +118,11 @@ word_tokens = [
 ]
 
 
-# Count word frequency
+
 word_frequency = Counter(word_tokens)
 
 
-# Convert to DataFrame
+
 frequency_df = pd.DataFrame(
 
     word_frequency.items(),
@@ -154,7 +135,7 @@ frequency_df = pd.DataFrame(
 )
 
 
-# Sort by frequency
+
 frequency_df = frequency_df.sort_values(
 
     by="Frequency",
@@ -164,7 +145,7 @@ frequency_df = frequency_df.sort_values(
 )
 
 
-# Display result
+
 print("\n" + "=" * 80)
 print("WORD FREQUENCY")
 print("=" * 80)
@@ -174,11 +155,9 @@ print(
 )
 
 
-# ============================================================
-# 7. POS TAG FREQUENCY
-# ============================================================
 
-# Count POS tags
+
+
 pos_frequency = Counter(
 
     token.tag_
@@ -191,7 +170,7 @@ pos_frequency = Counter(
 )
 
 
-# Convert to DataFrame
+
 pos_frequency_df = pd.DataFrame(
 
     pos_frequency.items(),
@@ -204,7 +183,7 @@ pos_frequency_df = pd.DataFrame(
 )
 
 
-# Sort by frequency
+
 pos_frequency_df = pos_frequency_df.sort_values(
 
     by="Frequency",
@@ -214,7 +193,7 @@ pos_frequency_df = pos_frequency_df.sort_values(
 )
 
 
-# Display result
+
 print("\n" + "=" * 80)
 print("POS TAG FREQUENCY")
 print("=" * 80)
@@ -224,43 +203,30 @@ print(
 )
 
 
-# ============================================================
-# 8. GROUP LEXICAL WORDS BY POS TAG
-# ============================================================
 
-# Dictionary:
-#
-# POS Tag  ->  Words belonging to that POS
-#
-# Example:
-#
-# NN  -> Processing, technology, learning, intelligence,
-#        world, systems, automation
-#
-# JJ  -> modern, artificial, intelligent
 
 pos_words = {}
 
 
 for token in doc:
 
-    # Ignore spaces and punctuation
+    
     if not token.is_space and not token.is_punct:
 
         tag = token.tag_
 
 
-        # Create list if POS tag is not already present
+        
         if tag not in pos_words:
 
             pos_words[tag] = []
 
 
-        # Add word to corresponding POS tag
+        
         pos_words[tag].append(token.text)
 
 
-# Remove duplicate words while maintaining order
+
 for tag in pos_words:
 
     pos_words[tag] = list(
@@ -270,7 +236,7 @@ for tag in pos_words:
     )
 
 
-# Display grouped lexical words
+
 print("\n" + "=" * 80)
 print("LEXICAL WORDS GROUPED BY POS TAG")
 print("=" * 80)
@@ -289,10 +255,7 @@ for tag in pos_frequency_df["POS Tag"]:
         )
 
 
-# ============================================================
-# 9. POS TAG FREQUENCY GRAPH
-#    WITH LEXICAL WORDS DISPLAYED VERTICALLY
-# ============================================================
+
 
 graph_data = []
 
@@ -301,7 +264,7 @@ for tag in pos_frequency_df["POS Tag"]:
 
     if tag in pos_words:
 
-        # Frequency of the POS tag
+        
         frequency = len([
 
             token
@@ -314,7 +277,7 @@ for tag in pos_frequency_df["POS Tag"]:
 
         ])
 
-        # Get lexical words
+        
         words_for_tag = pos_words[tag]
 
         graph_data.append({
@@ -331,16 +294,14 @@ for tag in pos_frequency_df["POS Tag"]:
 graph_df = pd.DataFrame(graph_data)
 
 
-# ============================================================
-# CREATE LARGE GRAPH
-# ============================================================
+
 
 plt.figure(
     figsize=(20, 12)
 )
 
 
-# Create ONE bar for each POS tag
+
 bars = plt.bar(
 
     graph_df["POS"],
@@ -350,9 +311,6 @@ bars = plt.bar(
 )
 
 
-# ============================================================
-# TITLE AND AXIS LABELS
-# ============================================================
 
 plt.title(
 
@@ -383,9 +341,7 @@ plt.ylabel(
 )
 
 
-# ============================================================
-# DISPLAY POS TAG ABOVE EACH BAR
-# ============================================================
+
 
 for bar in bars:
 
@@ -409,10 +365,7 @@ for bar in bars:
     )
 
 
-# ============================================================
-# DISPLAY LEXICAL WORDS VERTICALLY
-# UNDER EACH POS TAG
-# ============================================================
+
 
 labels = []
 
@@ -424,11 +377,11 @@ for _, row in graph_df.iterrows():
     words_for_tag = row["Words"]
 
 
-    # Put every word on a separate line
+    
     word_text = "\n".join(words_for_tag)
 
 
-    # POS tag + vertical word list
+  
     label = (
 
         pos
@@ -441,7 +394,7 @@ for _, row in graph_df.iterrows():
     labels.append(label)
 
 
-# Apply labels
+
 plt.xticks(
 
     range(len(labels)),
@@ -455,9 +408,7 @@ plt.xticks(
 )
 
 
-# ============================================================
-# ADD EXTRA SPACE AT THE BOTTOM
-# ============================================================
+
 
 plt.subplots_adjust(
 
@@ -472,25 +423,20 @@ plt.subplots_adjust(
 )
 
 
-# Display graph
+
 plt.show()
 
 
-# ============================================================
-# 10. MORPHOLOGICAL ANALYSIS
-# ============================================================
 
 morph_data = []
 
 
 for token in doc:
 
-    # Ignore spaces
+    
     if not token.is_space:
 
-        # ------------------------------------
-        # TENSE
-        # ------------------------------------
+       
 
         tense = ", ".join(
 
@@ -499,9 +445,7 @@ for token in doc:
         )
 
 
-        # ------------------------------------
-        # NUMBER
-        # ------------------------------------
+       
 
         number = ", ".join(
 
@@ -510,9 +454,7 @@ for token in doc:
         )
 
 
-        # ------------------------------------
-        # PERSON
-        # ------------------------------------
+
 
         person = ", ".join(
 
@@ -521,9 +463,7 @@ for token in doc:
         )
 
 
-        # ------------------------------------
-        # Replace empty values with "-"
-        # ------------------------------------
+
 
         if tense == "":
             tense = "-"
@@ -537,9 +477,7 @@ for token in doc:
             person = "-"
 
 
-        # ------------------------------------
-        # Store morphological information
-        # ------------------------------------
+
 
         morph_data.append({
 
@@ -560,13 +498,13 @@ for token in doc:
         })
 
 
-# Create DataFrame
+
 morph_df = pd.DataFrame(
     morph_data
 )
 
 
-# Display result
+
 print("\n" + "=" * 100)
 print("MORPHOLOGICAL ANALYSIS")
 print("=" * 100)
